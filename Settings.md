@@ -21,6 +21,13 @@ Inheritance
 ----
 Each `Settings` instance has a parent, except the one in the scene. If a setting is not present in the current `Settings` instance, the setting is requested from its parent. The `Scene` instance contains all settings. The hierarchy of scene objects reflects the parent-child relations in the `Settings` instances:
 
+```mermaid
+graph TD;
+    current_mesh_group.settings-->scene.settings;
+    extruder_train.settings-->current_mesh_group.settings;
+    mesh.settings-->extruder_train.settings;
+```
+
 * The scene is the root of the tree. This contains the global settings.
 * The parent of the mesh groups are the scene. These contain the per-mesh-group settings.
 * The parent of the extruders is the current mesh group. When processing the next mesh group, the parents of the extruder trains are swapped to the next mesh group. These extruders contain the per-extruder settings.
